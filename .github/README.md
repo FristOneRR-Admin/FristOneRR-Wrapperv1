@@ -1,10 +1,47 @@
-# FristOneRR-Wrapper
+<img width="512" height="512" alt="1002788563" src="https://github.com/user-attachments/assets/c07edf5d-4324-492f-9ada-edf544aa3d50" />
+
+<h1 align="center">FristOneRR-wrapper (official panvk)</h1>
+
+<p align="center"><b>The Vulkan wrapper made for the FristOneRR PanVK driver:<br>
+DXVK (D3D8–D3D11) and vkd3d-proton (D3D12) in Winlator, 32-bit and 64-bit.</b></p>
+
+<p align="center">
+<a href="../../releases">Download</a> |
+<a href="#install">Install</a> |
+<a href="https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Driver">Driver</a> |
+<a href="https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Driver/issues">Report a problem</a> |
+<a href="https://t.me/FirstOneRR">Telegram</a>
+</p>
+
+> Download only from the [Releases](../../releases) page of this repository and check the
+> [SHA256](#download-and-sha256). Files from other places are not ours.
+
+<p align="center">
+<img alt="latest release v3.1.0" src="https://img.shields.io/badge/latest%20release-v3.1.0-4c1">
+<img alt="license MIT" src="https://img.shields.io/badge/license-MIT-007ec6">
+<img alt="for FristOneRR PanVK 3.6.0+" src="https://img.shields.io/badge/for-FristOneRR%20PanVK%203.6.0%2B-e05d44">
+<img alt="based on bionic-vulkan-wrapper" src="https://img.shields.io/badge/based%20on-bionic--vulkan--wrapper-555">
+</p>
+
+<p align="center">
+<a href="#about">About</a> |
+<a href="#whats-new-in-310">What's new</a> |
+<a href="#install">Install</a> |
+<a href="#supported-apps">Apps</a> |
+<a href="#known-issues">Known issues</a> |
+<a href="#credits">Credits</a> |
+<a href="#license">License</a>
+</p>
+
+---
+
+## About
 
 A Vulkan-on-Vulkan wrapper for Winlator and similar apps, made for the
-**[FristOneRR PanVK driver](https://github.com/FristOneRR/FristOneRR-Panvk-Driver)** on Mali GPUs (kbase).
+**[FristOneRR PanVK driver](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Driver)** on Mali GPUs (kbase).
 With it, **DXVK runs D3D8–D3D11** and **vkd3d-proton runs D3D12**, for 32-bit and 64-bit games.
 
-> **Status: 3.0.** Made for FristOneRR PanVK 3.0. It is not meant for the stock Mali driver.
+> **Status: 3.1.0.** The official wrapper for FristOneRR PanVK 3.6.0. It is not meant for the stock Mali driver.
 
 It is a fork of **[leegao/bionic-vulkan-wrapper](https://github.com/leegao/bionic-vulkan-wrapper)**
 (tag v0.0.5r5). Most of the code is leegao's work and Mesa's. Thank you, leegao!
@@ -18,38 +55,40 @@ Download only from the [Releases](../../releases) page. Check the SHA256 before 
 
 | File | SHA256 |
 |---|---|
-| `FristOneRR-Wrapper-3.0.zip` (wrapper + `install.bat` + `restore.bat`) | `6bbfe5b252df2ea038e7bb8b360b59b11107da3465ed1d951e97fba4449e9d41` |
-| `FristOneRR-Wrapper-3.0.tzst` (same wrapper, tzst package) | `3d039d0669fdbb869c8493780afd57f9168d2891126755ecbb944d99fc8c63f5` |
-| `libvulkan_wrapper.so` (inside the zip / tzst) | `f9350e6b0c936f383f160b20a379ef714bce8e8e89752472d4f087cca480acfb` |
+| `FristOneRR-Wrapper.zip` (wrapper + `install.bat` + `restore.bat`) | `006fc3d4a48f765b1442e7542f47c58a8ccbb2f63761bed1f943d260a0d6f063` |
+| `wrapper-fristonerr.tzst` (same wrapper, tzst package) | `b61cab354a3400cab5ffcc6c4d9312062bc096777d1f9c08e851456a1355b69a` |
+| `libvulkan_wrapper.so` (inside the zip / tzst) | `d4aaa03f0f354c3dcbcbc52cd2dfa6899770ba839f3129267eb9894dd1885298` |
 
 If the SHA256 is different, the file is not ours. Don't install it.
 
 ---
 
-## What's new in 3.0
+## What's new in 3.1.0
 
-- **D3D12 through vkd3d-proton** works with FristOneRR PanVK 3.0.
-- **One-click install:** `install.bat` installs the wrapper and backs up the app's own wrapper first.
-  `restore.bat` puts the app's wrapper back.
-
-Earlier (2.0): 32-bit games, better BCn texture handling, the real driver name (`panvk`, `FristOneRR …`)
-in the DXVK HUD and the app.
+- **Vulkan 1.1 to 1.4** with FristOneRR PanVK 3.6.0: apps and games that need Vulkan 1.1 up to 1.4 work through the wrapper.
+- **DXVK 2.7+ and DXVK 3.x start.** The wrapper no longer hides Vulkan features these DXVK versions need.
+- **Easy import from the `.tzst`:** the package now has everything an app needs, so Bannerlator and
+  other apps load it right after import, with no extra options to tick.
+- **New file names:** `FristOneRR-Wrapper.zip` and `wrapper-fristonerr.tzst`. They stay the same in future
+  versions, so you always know which file is ours.
+- Everything else works as in 3.0 (32-bit and 64-bit games, D3D12, BCn textures handled by the wrapper
+  to save RAM).
 
 ---
 
 ## Install
 
-You need the **[FristOneRR PanVK driver](https://github.com/FristOneRR/FristOneRR-Panvk-Driver)**
-installed and selected in the container first.
+You need the **[FristOneRR PanVK driver](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Driver)**
+installed and selected in the container first (3.6.0 or newer).
 
 ### Easy install (recommended): `install.bat`
 
-1. Download `FristOneRR-Wrapper-3.0.zip` and **extract it** into a folder the container can see
+1. Download `FristOneRR-Wrapper.zip` and **extract it** into a folder the container can see
    (for example your phone's `Download` folder, which is usually drive **D:** in Winlator).
    Keep `install.bat`, `restore.bat` and `libvulkan_wrapper.so` together in the same folder.
 2. Start the container, open that folder in the Wine file manager and **double-click `install.bat`**.
    - The first time, it saves the app's own wrapper to `Z:\usr\lib\FristOneRR-backup\`.
-   - Then it installs FristOneRR-Wrapper 3.0. Wait for **"Done"** and press a key.
+   - Then it installs FristOneRR-wrapper 3.1.0. Wait for **"Done"** and press a key.
 3. **Close the container and start it again.** The new wrapper is loaded on the next start.
 
 **Go back to the app's wrapper:** double-click **`restore.bat`**, then restart the container.
@@ -57,8 +96,9 @@ Running `install.bat` again later keeps the first backup; it never overwrites it
 
 ### Other ways
 
-- **`FristOneRR-Wrapper-3.0.tzst`:** for apps that install wrappers from a `.tzst` file
-  (contains `usr/lib/libvulkan_wrapper.so`).
+- **`wrapper-fristonerr.tzst`:** for apps that import wrappers from a `.tzst` file (Bannerlator and others).
+  Import it, then select it in the container. The app may show the version as "Unknown"; that is normal for imported wrappers.
+  After switching wrappers, **close the app completely** before starting it again.
 - **By hand:** copy `libvulkan_wrapper.so` into the container at **`Z:\usr\lib\`**,
   replacing the existing file (keep a backup).
 
@@ -77,10 +117,10 @@ Running `install.bat` again later keeps the first backup; it never overwrites it
 
 ## Known issues
 
-- Some heavy D3D12 games can hang while loading. Use the game's D3D11 mode for now; a fix is planned for 3.5.
+- Some heavy D3D12 games can crash while loading. Use the game's D3D11 mode if it has one.
 - Made for FristOneRR PanVK only. With other drivers it may not work correctly.
 
-Report problems in the driver's [Issues](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/issues)
+Report problems in the driver's [Issues](https://github.com/FristOneRR-Admin/FristOneRR-Panvk-Driver/issues)
 (include phone, app, DXVK / vkd3d-proton version and the Wine log).
 
 ---
@@ -94,7 +134,7 @@ Report problems in the driver's [Issues](https://github.com/FristOneRR/FristOneR
 | **Claude** (AI assistant by Anthropic) | Development help, debugging and code review |
 | **All testers** | Reports and logs |
 
-## support 
+## Support
 
 ☕ Support my work
 
